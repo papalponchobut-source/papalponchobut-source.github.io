@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор чистой прибыли</title>
+    <style>
+        :root {
+            --color-background: rgba(252, 252, 249, 1);
+            --color-surface: rgba(255, 255, 253, 1);
+            --color-text: rgba(19, 52, 59, 1);
+            --color-text-secondary: rgba(98, 108, 113, 1);
+            --color-primary: rgba(33, 128, 141, 1);
+            --color-primary-hover: rgba(29, 116, 128, 1);
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-success: rgba(33, 128, 141, 1);
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-md: 0 14px 35px -10px rgba(15, 23, 42, 0.35);
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top, #e2f3f5 0, #fdfcf9 55%, #f3ebe1 100%);
+            color: var(--color-text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        h1 {
+            display: none;
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: var(--shadow-md);
+            padding: 18px 18px 20px;
+        }
+
+        .card-header {
+            margin-bottom: 16px;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(33, 128, 141, 0.08);
+            color: var(--color-primary);
+            border: 1px solid rgba(33, 128, 141, 0.18);
+            white-space: nowrap;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0;
+            font-weight: 500;
+            font-size: 11px;
+            color: var(--color-text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 9px 10px;
+            font-size: var(--font-size-base);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(33, 128, 141, 0.16);
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(148, 163, 184, 0.55), transparent);
+            margin: 10px 0 12px;
+        }
+
+        .result-section {
+            background: radial-gradient(circle at top left, rgba(33, 128, 141, 0.16), rgba(33, 128, 141, 0.05));
+            border-radius: 14px;
+            padding: var(--space-16);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .result-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            color: var(--color-text-secondary);
+            font-size: 12px;
+        }
+
+        .result-value {
+            font-weight: 600;
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .result-row.main {
+            background: linear-gradient(135deg, var(--color-success), #0f766e);
+            color: white;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 10px;
+        }
+
+        .result-row.main .result-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 11px;
+        }
+
+        .result-row.main .result-value {
+            color: white;
+            font-size: var(--font-size-lg);
+        }
+
+        .tax-label {
+            font-size: 11px;
+            color: rgba(15, 118, 110, 1);
+            margin-top: 4px;
+        }
+
+        .result-row.main .tax-label {
+            color: rgba(226, 252, 237, 0.9);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                border-radius: 16px;
+                padding: 16px;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор чистой прибыли</h1>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="title-row">
+                    <div>
+                        <div class="title">Чистая прибыль</div>
+                        <div class="subtitle">Налог 6,5% с дохода</div>
+                    </div>
+                    <div class="pill">УСН · 6,5%</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label class="form-label">Доход, ₽</label>
+                    <input 
+                        type="number" 
+                        id="income" 
+                        class="form-control" 
+                        placeholder="Например, 150000" 
+                        value="0"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Расход, ₽</label>
+                    <input 
+                        type="number" 
+                        id="expense" 
+                        class="form-control" 
+                        placeholder="Например, 80000" 
+                        value="0"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="result-section">
+                <div class="result-row">
+                    <span class="result-label">Валовая прибыль (до налога)</span>
+                    <span class="result-value" id="grossProfit">0 ₽</span>
+                </div>
+
+                <div class="result-row">
+                    <div>
+                        <div class="result-label">Налог 6,5% с дохода</div>
+                        <div class="tax-label">Налог = доход × 6,5%</div>
+                    </div>
+                    <span class="result-value" id="tax">0 ₽</span>
+                </div>
+
+                <div class="result-row main">
+                    <div>
+                        <div class="result-label">Чистая прибыль</div>
+                        <div class="tax-label">Доход − Расход − Налог</div>
+                    </div>
+                    <span class="result-value" id="netProfit">0 ₽</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const incomeInput = document.getElementById('income');
+        const expenseInput = document.getElementById('expense');
+        const grossProfitDisplay = document.getElementById('grossProfit');
+        const taxDisplay = document.getElementById('tax');
+        const netProfitDisplay = document.getElementById('netProfit');
+
+        const TAX_RATE = 0.065;
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('ru-RU', {
+                style: 'currency',
+                currency: 'RUB',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            }).format(value);
+        }
+
+        function calculateProfit() {
+            const income = parseFloat(incomeInput.value) || 0;
+            const expense = parseFloat(expenseInput.value) || 0;
+
+            const tax = income * TAX_RATE;
+            const grossProfit = income - expense;
+            const netProfit = income - expense - tax;
+
+            grossProfitDisplay.textContent = formatCurrency(Math.max(0, grossProfit));
+            taxDisplay.textContent = formatCurrency(Math.max(0, tax));
+            netProfitDisplay.textContent = formatCurrency(netProfit);
+        }
+
+        incomeInput.addEventListener('input', calculateProfit);
+        expenseInput.addEventListener('input', calculateProfit);
+
+        calculateProfit();
+    </script>
+</body>
+</html>
