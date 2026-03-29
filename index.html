@@ -227,9 +227,9 @@
                 <div class="title-row">
                     <div>
                         <div class="title">Чистая прибыль</div>
-                        <div class="subtitle">Налог 6,5% с дохода</div>
+                        <div class="subtitle">Налог 7,5% с дохода</div>
                     </div>
-                    <div class="pill">УСН · 6,5%</div>
+                    <div class="pill">УСН · 7,5%</div>
                 </div>
             </div>
 
@@ -271,8 +271,8 @@
 
                 <div class="result-row">
                     <div>
-                        <div class="result-label">Налог 6,5% с дохода</div>
-                        <div class="tax-label">Налог = доход × 6,5%</div>
+                        <div class="result-label">Налог 7,5% с дохода</div>
+                        <div class="tax-label">Налог = доход × 7,5%</div>
                     </div>
                     <span class="result-value" id="tax">0 ₽</span>
                 </div>
@@ -295,7 +295,7 @@
         const taxDisplay = document.getElementById('tax');
         const netProfitDisplay = document.getElementById('netProfit');
 
-        const TAX_RATE = 0.065;
+        const TAX_RATE = 0.075;
 
         function formatCurrency(value) {
             return new Intl.NumberFormat('ru-RU', {
