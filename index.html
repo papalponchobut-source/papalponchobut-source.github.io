@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -14,6 +15,9 @@
             --color-primary-hover: rgba(29, 116, 128, 1);
             --color-border: rgba(94, 82, 64, 0.2);
             --color-success: rgba(33, 128, 141, 1);
+            --color-usd: rgba(34, 197, 94, 1);
+            --color-usd-bg: rgba(34, 197, 94, 0.08);
+            --color-usd-border: rgba(34, 197, 94, 0.22);
             --space-16: 16px;
             --space-20: 20px;
             --space-24: 24px;
@@ -28,301 +32,523 @@
             --font-size-3xl: 24px;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+```
+    * { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: radial-gradient(circle at top, #e2f3f5 0, #fdfcf9 55%, #f3ebe1 100%);
-            color: var(--color-text);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #e2f3f5 0, #fdfcf9 55%, #f3ebe1 100%);
+        color: var(--color-text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-        }
+    .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 20px;
+    }
 
-        h1 {
-            display: none;
-        }
+    h1 { display: none; }
 
-        .card {
-            background-color: var(--color-surface);
-            border-radius: 20px;
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            box-shadow: var(--shadow-md);
-            padding: 18px 18px 20px;
-        }
+    .card {
+        background-color: var(--color-surface);
+        border-radius: 20px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        box-shadow: var(--shadow-md);
+        padding: 18px 18px 20px;
+    }
 
-        .card-header {
-            margin-bottom: 16px;
-        }
+    .card-header { margin-bottom: 16px; }
 
-        .title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
+    .title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
 
-        .title {
-            font-size: var(--font-size-2xl);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
+    .title {
+        font-size: var(--font-size-2xl);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
 
-        .pill {
-            font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: rgba(33, 128, 141, 0.08);
-            color: var(--color-primary);
-            border: 1px solid rgba(33, 128, 141, 0.18);
-            white-space: nowrap;
-        }
+    .pill {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(33, 128, 141, 0.08);
+        color: var(--color-primary);
+        border: 1px solid rgba(33, 128, 141, 0.18);
+        white-space: nowrap;
+    }
 
-        .subtitle {
-            font-size: 12px;
-            color: var(--color-text-secondary);
-        }
+    .subtitle {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
+    /* ── Блок курса доллара ── */
+    .usd-rate-block {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--color-usd-bg);
+        border: 1px solid var(--color-usd-border);
+        border-radius: 12px;
+        padding: 9px 12px;
+        margin-bottom: 14px;
+    }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+    .usd-rate-icon {
+        font-size: 16px;
+        flex-shrink: 0;
+    }
 
-        .form-label {
-            display: block;
-            margin-bottom: 0;
-            font-weight: 500;
-            font-size: 11px;
-            color: var(--color-text-secondary);
-        }
+    .usd-rate-label {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        flex: 1;
+        white-space: nowrap;
+    }
 
-        .form-control {
-            width: 100%;
-            padding: 9px 10px;
-            font-size: var(--font-size-base);
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            background-color: var(--color-surface);
-            color: var(--color-text);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-            outline: none;
-        }
+    .usd-rate-input {
+        width: 90px;
+        padding: 5px 8px;
+        font-size: var(--font-size-base);
+        font-weight: 600;
+        border: 1px solid var(--color-usd-border);
+        border-radius: 8px;
+        background: white;
+        color: var(--color-text);
+        text-align: right;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
 
-        .form-control:focus {
-            outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px rgba(33, 128, 141, 0.16);
-        }
+    .usd-rate-input:focus {
+        border-color: var(--color-usd);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+    }
 
-        .divider {
-            height: 1px;
-            background: linear-gradient(to right, transparent, rgba(148, 163, 184, 0.55), transparent);
-            margin: 10px 0 12px;
-        }
+    .usd-rate-suffix {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        white-space: nowrap;
+    }
 
-        .result-section {
-            background: radial-gradient(circle at top left, rgba(33, 128, 141, 0.16), rgba(33, 128, 141, 0.05));
-            border-radius: 14px;
-            padding: var(--space-16);
-        }
+    /* ── Основная сетка ── */
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
 
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 8px;
-        }
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
 
-        .result-row:last-child {
-            margin-bottom: 0;
-        }
+    .form-label {
+        display: block;
+        margin-bottom: 0;
+        font-weight: 500;
+        font-size: 11px;
+        color: var(--color-text-secondary);
+    }
 
-        .result-label {
-            color: var(--color-text-secondary);
-            font-size: 12px;
-        }
+    .form-control {
+        width: 100%;
+        padding: 9px 10px;
+        font-size: var(--font-size-base);
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        outline: none;
+    }
 
-        .result-value {
-            font-weight: 600;
-            font-size: var(--font-size-base);
-            color: var(--color-text);
-            font-variant-numeric: tabular-nums;
-        }
+    .form-control:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(33, 128, 141, 0.16);
+    }
 
-        .result-row.main {
-            background: linear-gradient(135deg, var(--color-success), #0f766e);
-            color: white;
-            border-radius: 12px;
-            padding: 10px 12px;
-            margin-top: 10px;
-        }
+    /* Поле расхода — только для чтения когда заполнены доллары */
+    .form-control.computed {
+        background: rgba(33, 128, 141, 0.04);
+        border-color: rgba(33, 128, 141, 0.25);
+        color: var(--color-text);
+    }
 
-        .result-row.main .result-label {
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 500;
-            font-size: 11px;
-        }
+    /* ── Блок конвертации долларов ── */
+    .usd-convert-block {
+        border: 1px dashed var(--color-usd-border);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        background: rgba(34, 197, 94, 0.03);
+    }
 
-        .result-row.main .result-value {
-            color: white;
-            font-size: var(--font-size-lg);
-        }
+    .usd-convert-header {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(22, 163, 74, 1);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
 
-        .tax-label {
-            font-size: 11px;
-            color: rgba(15, 118, 110, 1);
-            margin-top: 4px;
-        }
+    .usd-convert-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
-        .result-row.main .tax-label {
-            color: rgba(226, 252, 237, 0.9);
-        }
+    .usd-convert-input-wrap {
+        position: relative;
+        flex: 1;
+    }
 
-        @media (max-width: 480px) {
-            .container {
-                padding: 16px;
-            }
+    .usd-convert-input-wrap input {
+        width: 100%;
+        padding: 8px 28px 8px 10px;
+        font-size: var(--font-size-base);
+        border: 1px solid var(--color-usd-border);
+        border-radius: 8px;
+        background: white;
+        color: var(--color-text);
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
 
-            .card {
-                border-radius: 16px;
-                padding: 16px;
-            }
+    .usd-convert-input-wrap input:focus {
+        border-color: var(--color-usd);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+    }
 
-            .title {
-                font-size: 18px;
-            }
+    .usd-symbol {
+        position: absolute;
+        right: 9px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: rgba(22, 163, 74, 0.7);
+        font-weight: 600;
+        pointer-events: none;
+    }
 
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    .usd-arrow {
+        font-size: 14px;
+        color: var(--color-text-secondary);
+        flex-shrink: 0;
+    }
+
+    .usd-result-wrap {
+        flex: 1;
+        background: rgba(33, 128, 141, 0.07);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: var(--font-size-base);
+        font-weight: 600;
+        color: var(--color-primary);
+        text-align: right;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .usd-hint {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        margin-top: 6px;
+    }
+
+    .usd-hint span {
+        color: rgba(22, 163, 74, 0.85);
+        font-weight: 500;
+    }
+
+    /* ── Разделитель ── */
+    .divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(148, 163, 184, 0.55), transparent);
+        margin: 10px 0 12px;
+    }
+
+    /* ── Результаты ── */
+    .result-section {
+        background: radial-gradient(circle at top left, rgba(33, 128, 141, 0.16), rgba(33, 128, 141, 0.05));
+        border-radius: 14px;
+        padding: var(--space-16);
+    }
+
+    .result-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 8px;
+    }
+
+    .result-row:last-child { margin-bottom: 0; }
+
+    .result-label {
+        color: var(--color-text-secondary);
+        font-size: 12px;
+    }
+
+    .result-value {
+        font-weight: 600;
+        font-size: var(--font-size-base);
+        color: var(--color-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .result-row.main {
+        background: linear-gradient(135deg, var(--color-success), #0f766e);
+        color: white;
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 10px;
+    }
+
+    .result-row.main .result-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+        font-size: 11px;
+    }
+
+    .result-row.main .result-value {
+        color: white;
+        font-size: var(--font-size-lg);
+    }
+
+    .tax-label {
+        font-size: 11px;
+        color: rgba(15, 118, 110, 1);
+        margin-top: 4px;
+    }
+
+    .result-row.main .tax-label {
+        color: rgba(226, 252, 237, 0.9);
+    }
+
+    @media (max-width: 480px) {
+        .container { padding: 16px; }
+        .card { border-radius: 16px; padding: 16px; }
+        .title { font-size: 18px; }
+        .grid { grid-template-columns: 1fr; }
+    }
+</style>
+```
+
 </head>
 <body>
-    <div class="container">
-        <h1>Калькулятор чистой прибыли</h1>
+<div class="container">
+    <h1>Калькулятор чистой прибыли</h1>
 
-        <div class="card">
-            <div class="card-header">
-                <div class="title-row">
-                    <div>
-                        <div class="title">Чистая прибыль</div>
-                        <div class="subtitle">Налог 7,5% с дохода</div>
-                    </div>
-                    <div class="pill">УСН · 7,5%</div>
-                </div>
+```
+<div class="card">
+    <div class="card-header">
+        <div class="title-row">
+            <div>
+                <div class="title">Чистая прибыль</div>
+                <div class="subtitle">Налог 7,5% с дохода</div>
             </div>
-
-            <div class="grid">
-                <div class="form-group">
-                    <label class="form-label">Доход, ₽</label>
-                    <input 
-                        type="number" 
-                        id="income" 
-                        class="form-control" 
-                        placeholder="Например, 150000" 
-                        value="0"
-                        min="0"
-                        step="0.01"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Расход, ₽</label>
-                    <input 
-                        type="number" 
-                        id="expense" 
-                        class="form-control" 
-                        placeholder="Например, 80000" 
-                        value="0"
-                        min="0"
-                        step="0.01"
-                    >
-                </div>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="result-section">
-                <div class="result-row">
-                    <span class="result-label">Валовая прибыль (до налога)</span>
-                    <span class="result-value" id="grossProfit">0 ₽</span>
-                </div>
-
-                <div class="result-row">
-                    <div>
-                        <div class="result-label">Налог 7,5% с дохода</div>
-                        <div class="tax-label">Налог = доход × 7,5%</div>
-                    </div>
-                    <span class="result-value" id="tax">0 ₽</span>
-                </div>
-
-                <div class="result-row main">
-                    <div>
-                        <div class="result-label">Чистая прибыль</div>
-                        <div class="tax-label">Доход − Расход − Налог</div>
-                    </div>
-                    <span class="result-value" id="netProfit">0 ₽</span>
-                </div>
-            </div>
+            <div class="pill">УСН · 7,5%</div>
         </div>
     </div>
 
-    <script>
-        const incomeInput = document.getElementById('income');
-        const expenseInput = document.getElementById('expense');
-        const grossProfitDisplay = document.getElementById('grossProfit');
-        const taxDisplay = document.getElementById('tax');
-        const netProfitDisplay = document.getElementById('netProfit');
+    <!-- Курс доллара -->
+    <div class="usd-rate-block">
+        <span class="usd-rate-icon">💱</span>
+        <span class="usd-rate-label">Курс доллара</span>
+        <input
+            type="number"
+            id="usdRate"
+            class="usd-rate-input"
+            value="90"
+            min="1"
+            step="0.01"
+            placeholder="90"
+        >
+        <span class="usd-rate-suffix">₽ / $</span>
+    </div>
 
-        const TAX_RATE = 0.075;
+    <!-- Конвертер долларов в расход -->
+    <div class="usd-convert-block">
+        <div class="usd-convert-header">
+            <span>💵</span> Расход в долларах → рублях
+        </div>
+        <div class="usd-convert-row">
+            <div class="usd-convert-input-wrap">
+                <input
+                    type="number"
+                    id="usdAmount"
+                    placeholder="0"
+                    min="0"
+                    step="0.01"
+                >
+                <span class="usd-symbol">$</span>
+            </div>
+            <span class="usd-arrow">→</span>
+            <div class="usd-result-wrap" id="usdConverted">0 ₽</div>
+        </div>
+        <div class="usd-hint" id="usdHint">
+            Введите сумму — она заменит поле «Расход»
+        </div>
+    </div>
 
-        function formatCurrency(value) {
-            return new Intl.NumberFormat('ru-RU', {
-                style: 'currency',
-                currency: 'RUB',
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 2
-            }).format(value);
+    <!-- Доход и расход -->
+    <div class="grid">
+        <div class="form-group">
+            <label class="form-label">Доход, ₽</label>
+            <input
+                type="number"
+                id="income"
+                class="form-control"
+                placeholder="Например, 150000"
+                value="0"
+                min="0"
+                step="0.01"
+            >
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="expenseLabel">Расход, ₽</label>
+            <input
+                type="number"
+                id="expense"
+                class="form-control"
+                placeholder="Например, 80000"
+                value="0"
+                min="0"
+                step="0.01"
+            >
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Результаты -->
+    <div class="result-section">
+        <div class="result-row">
+            <span class="result-label">Валовая прибыль (до налога)</span>
+            <span class="result-value" id="grossProfit">0 ₽</span>
+        </div>
+
+        <div class="result-row">
+            <div>
+                <div class="result-label">Налог 7,5% с дохода</div>
+                <div class="tax-label">Налог = доход × 7,5%</div>
+            </div>
+            <span class="result-value" id="tax">0 ₽</span>
+        </div>
+
+        <div class="result-row main">
+            <div>
+                <div class="result-label">Чистая прибыль</div>
+                <div class="tax-label">Доход − Расход − Налог</div>
+            </div>
+            <span class="result-value" id="netProfit">0 ₽</span>
+        </div>
+    </div>
+</div>
+```
+
+</div>
+
+<script>
+    const incomeInput     = document.getElementById('income');
+    const expenseInput    = document.getElementById('expense');
+    const usdRateInput    = document.getElementById('usdRate');
+    const usdAmountInput  = document.getElementById('usdAmount');
+    const usdConverted    = document.getElementById('usdConverted');
+    const usdHint         = document.getElementById('usdHint');
+    const expenseLabel    = document.getElementById('expenseLabel');
+
+    const grossProfitDisplay = document.getElementById('grossProfit');
+    const taxDisplay         = document.getElementById('tax');
+    const netProfitDisplay   = document.getElementById('netProfit');
+
+    const TAX_RATE = 0.075;
+
+    function fmt(value) {
+        return new Intl.NumberFormat('ru-RU', {
+            style: 'currency',
+            currency: 'RUB',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        }).format(value);
+    }
+
+    function getRate() {
+        return parseFloat(usdRateInput.value) || 90;
+    }
+
+    function updateUsdConversion() {
+        const usd  = parseFloat(usdAmountInput.value) || 0;
+        const rate = getRate();
+        const rub  = usd * rate;
+
+        usdConverted.textContent = fmt(rub);
+
+        if (usd > 0) {
+            // Подставляем в поле расход
+            expenseInput.value = rub.toFixed(2);
+            expenseInput.classList.add('computed');
+            expenseLabel.textContent = 'Расход, ₽ (из $)';
+            usdHint.innerHTML = `<span>${usd} $ × ${rate} = ${fmt(rub)}</span> → подставлено в расход`;
+        } else {
+            expenseInput.classList.remove('computed');
+            expenseLabel.textContent = 'Расход, ₽';
+            usdHint.innerHTML = 'Введите сумму — она заменит поле «Расход»';
         }
-
-        function calculateProfit() {
-            const income = parseFloat(incomeInput.value) || 0;
-            const expense = parseFloat(expenseInput.value) || 0;
-
-            const tax = income * TAX_RATE;
-            const grossProfit = income - expense;
-            const netProfit = income - expense - tax;
-
-            grossProfitDisplay.textContent = formatCurrency(Math.max(0, grossProfit));
-            taxDisplay.textContent = formatCurrency(Math.max(0, tax));
-            netProfitDisplay.textContent = formatCurrency(netProfit);
-        }
-
-        incomeInput.addEventListener('input', calculateProfit);
-        expenseInput.addEventListener('input', calculateProfit);
 
         calculateProfit();
-    </script>
+    }
+
+    function calculateProfit() {
+        const income   = parseFloat(incomeInput.value)  || 0;
+        const expense  = parseFloat(expenseInput.value) || 0;
+
+        const tax        = income * TAX_RATE;
+        const grossProfit = income - expense;
+        const netProfit   = income - expense - tax;
+
+        grossProfitDisplay.textContent = fmt(Math.max(0, grossProfit));
+        taxDisplay.textContent         = fmt(Math.max(0, tax));
+        netProfitDisplay.textContent   = fmt(netProfit);
+    }
+
+    // Если пользователь вручную меняет расход — сбрасываем доллары
+    expenseInput.addEventListener('input', () => {
+        if (parseFloat(usdAmountInput.value) > 0) {
+            usdAmountInput.value = '';
+            usdConverted.textContent = '0 ₽';
+            expenseInput.classList.remove('computed');
+            expenseLabel.textContent = 'Расход, ₽';
+            usdHint.innerHTML = 'Введите сумму — она заменит поле «Расход»';
+        }
+        calculateProfit();
+    });
+
+    incomeInput.addEventListener('input', calculateProfit);
+    usdRateInput.addEventListener('input', updateUsdConversion);
+    usdAmountInput.addEventListener('input', updateUsdConversion);
+
+    calculateProfit();
+</script>
+
 </body>
 </html>
